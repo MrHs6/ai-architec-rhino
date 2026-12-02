@@ -16,7 +16,12 @@ static class BridgeReconnectTests
         var owner=Guid.NewGuid().ToString("N");var messages=0;var rejectedPlans=0;McpServer? server=null;
         var delayedStarted=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);var delayedCancelled=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var bridge=Path.GetFullPath("../../../../../src/ArchiTec.McpBridge/bin/Release/net8.0/AIArchiTec.McpBridge.exe",AppContext.BaseDirectory);
-        var start=new ProcessStartInfo(bridge){UseShellExecute=false,CreateNoWindow=true,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true};
+        var bridgeCache = Path.Combine(Path.GetTempPath(), "architec-bridge-test-" + Guid.NewGuid().ToString("N"));
+        var stagedBridge = McpClientInstaller.PrepareBridge(Path.GetDirectoryName(bridge)!, bridgeCache);
+        Check(stagedBridge == McpClientInstaller.PrepareBridge(Path.GetDirectoryName(bridge)!, bridgeCache)
+            && !stagedBridge.Equals(bridge, StringComparison.OrdinalIgnoreCase),
+            "Client registration uses an independent, reusable bridge that survives Yak updates");
+        var start=new ProcessStartInfo(stagedBridge){UseShellExecute=false,CreateNoWindow=true,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true};
         start.Environment.Remove("ARCHITEC_MCP_TOKEN");start.Environment.Remove("ARCHITEC_MCP_URL");start.Environment["ARCHITEC_MCP_PORT"]=port.ToString();
         using var process=Process.Start(start)??throw new Exception("Bridge did not start");
         var stderr=process.StandardError.ReadToEndAsync();var serial=0;
@@ -43,7 +48,7 @@ static class BridgeReconnectTests
         void Stop(){McpSessionFile.Remove(port,owner);server?.Dispose();server=null;}
         try
         {
-            var hello=await Send("initialize",new{protocolVersion="2025-11-25",capabilities=new{},clientInfo=new{name="reconnect fixture",version="1"}});
+            var hello=await Send("initialize",new{protocolVersion="2025-06-18",capabilities=new{},clientInfo=new{name="reconnect fixture",version="1"}});
             Check(hello.GetProperty("serverInfo").GetProperty("name").GetString()=="ai-architec-rhino","A client can initialize its stable bridge before Rhino MCP starts");
             var catalog=await Send("tools/list",new{});Check(catalog.GetProperty("tools").GetArrayLength()==McpCatalog.Definitions.GetArrayLength(),"Tools remain discoverable while Rhino MCP is off");
             var offline=await Tool("get_context",new{});Check(offline.GetProperty("isError").GetBoolean()&&!process.HasExited,"Offline requests return actionable tool errors without killing the bridge");
@@ -70,7 +75,15 @@ static class BridgeReconnectTests
             process.StandardInput.Close();await process.WaitForExitAsync().WaitAsync(TimeSpan.FromSeconds(10));
             Check(process.ExitCode==0&&server!.Connection.Snapshot().Clients==0,"The reconnecting bridge closes its last authenticated session on EOF");
         }
-        finally{if(!process.HasExited)process.Kill();Stop();}
+        finally
+        {
+            if (!process.HasExited) { process.Kill(); await process.WaitForExitAsync(); }
+            Stop();
+            var stagedDirectory = Path.GetDirectoryName(stagedBridge)!;
+            foreach (var file in Directory.EnumerateFiles(stagedDirectory)) File.Delete(file);
+            Directory.Delete(stagedDirectory);
+            Directory.Delete(bridgeCache);
+        }
         return passed;
     }
 }

@@ -10,14 +10,14 @@ using ArchiTec.Core;
 internal sealed class ReconnectingBridge : IAsyncDisposable
 {
     private readonly int port;
-    private readonly HttpClient http = new(new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = TimeSpan.FromSeconds(125) };
+    private readonly HttpClient http = new(new HttpClientHandler { AllowAutoRedirect = false, UseProxy = false }) { Timeout = TimeSpan.FromSeconds(125) };
     private readonly ConcurrentDictionary<string,CancellationTokenSource> pending=new();
     private readonly SemaphoreSlim gate = new(1);
     private readonly CancellationTokenSource lifetime = new();
     private readonly Task heartbeat;
     private JsonElement initialization;
     private bool initialized;
-    private string? endpoint, credential, session;
+    private string? endpoint, credential, session, protocolVersion;
     private const string Offline = "Rhino MCP is off or reconnecting. In Rhino, open Archi-Tec > MCP connection and click Enable connection. Keep this client open; it reconnects automatically. Then retry get_context. Do not repeat a modeling request until you have checked its preview or get_plan_status.";
 
     public ReconnectingBridge(int port) { this.port = port; heartbeat = Heartbeat(); }
@@ -102,11 +102,12 @@ internal sealed class ReconnectingBridge : IAsyncDisposable
         if (!Uri.TryCreate(local.Endpoint, UriKind.Absolute, out var uri) || uri.Scheme != "http" || !uri.IsLoopback || uri.UserInfo.Length > 0 || uri.Query.Length > 0 || uri.Fragment.Length > 0 || uri.AbsolutePath != "/mcp")
             throw new InvalidOperationException("A loopback MCP endpoint is required.");
         if (endpoint == local.Endpoint && credential == local.Token && session is not null) return;
-        endpoint = local.Endpoint; credential = local.Token; session = null;
+        endpoint = local.Endpoint; credential = local.Token; session = null; protocolVersion = null;
         using var hello = await Send(JsonSerializer.Serialize(new { jsonrpc = "2.0", id = "bridge-initialize", method = "initialize", @params = initialization }), cancel);
         hello.EnsureSuccessStatusCode();
         using var result = JsonDocument.Parse(await hello.Content.ReadAsStringAsync(cancel));
-        if (!result.RootElement.TryGetProperty("result", out _)) throw new InvalidOperationException("Rhino initialization failed.");
+        if (!result.RootElement.TryGetProperty("result", out var negotiated)) throw new InvalidOperationException("Rhino initialization failed.");
+        protocolVersion = negotiated.GetProperty("protocolVersion").GetString();
         session = hello.Headers.GetValues("Mcp-Session-Id").Single();
         using var ready = await Send("{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}", cancel);
         ready.EnsureSuccessStatusCode();
@@ -119,7 +120,7 @@ internal sealed class ReconnectingBridge : IAsyncDisposable
         using var outgoing = new HttpRequestMessage(HttpMethod.Post, endpoint) { Content = new StringContent(body, Encoding.UTF8, "application/json") };
         outgoing.Headers.Authorization = new AuthenticationHeaderValue("Bearer", credential);
         outgoing.Headers.Accept.ParseAdd("application/json, text/event-stream");
-        outgoing.Headers.Add("MCP-Protocol-Version", "2025-11-25");
+        if (protocolVersion is not null) outgoing.Headers.Add("MCP-Protocol-Version", protocolVersion);
         if (session is not null) outgoing.Headers.Add("Mcp-Session-Id", session);
         return await http.SendAsync(outgoing, cancel);
     }
@@ -160,6 +161,7 @@ internal sealed class ReconnectingBridge : IAsyncDisposable
                 using var goodbye = new HttpRequestMessage(HttpMethod.Delete, endpoint);
                 goodbye.Headers.Authorization = new AuthenticationHeaderValue("Bearer", credential);
                 goodbye.Headers.Add("Mcp-Session-Id", session);
+                if (protocolVersion is not null) goodbye.Headers.Add("MCP-Protocol-Version", protocolVersion);
                 using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(2));
                 using var response = await http.SendAsync(goodbye, timeout.Token);
             }

@@ -7,7 +7,7 @@
 ![AI Archi-Tec product cover](docs/assets/product-cover.png)
 
 <p align="center">
-<a href="https://github.com/MrHs6/ai-architec-rhino/releases/tag/rhino-v0.6.1-beta.1"><b>Download for Windows</b></a> ·
+<a href="https://github.com/MrHs6/ai-architec-rhino/releases/tag/rhino-v0.6.2-beta.1"><b>Download for Windows</b></a> ·
 <a href="docs/INSTALLATION.en.md">Installation tutorial</a> ·
 <a href="docs/MCP-QUICKSTART.en.md">MCP setup</a> ·
 <a href="docs/ARCHITECTURE.en.md">Architecture</a> ·
@@ -17,14 +17,16 @@
 [![Windows build](https://github.com/MrHs6/ai-architec-rhino/actions/workflows/rhino-plugin.yml/badge.svg?branch=main)](https://github.com/MrHs6/ai-architec-rhino/actions/workflows/rhino-plugin.yml)
 ![Rhino](https://img.shields.io/badge/Rhino-8.31%2B-8970DD)
 ![Platform](https://img.shields.io/badge/Windows-x64-5474C9)
-![Release](https://img.shields.io/badge/release-0.6.0--beta.9-C08D5E)
+![Release](https://img.shields.io/badge/release-0.6.2--beta.1-C08D5E)
 [![M8ven publisher verification](https://m8ven.ai/badge/mcp/mrhs6/ai-architec-rhino?variant=verified)](https://m8ven.ai/mcp/mrhs6/ai-architec-rhino?s=readme)
 
-Open **`archtec`** inside Rhino to generate concept geometry, inspect your model or refine selected objects. Connect your own API account for chat in Studio, or use Codex/Claude Desktop through local MCP. In API mode, review a viewport preview and click **Apply to Rhino**. In MCP mode, stay in your AI client: authorize native tool execution there and inspect the result without a local Apply step.
+Open **`archtec`** inside Rhino to generate concept geometry, inspect your model or refine selected objects. Connect your own API account in the Rhino panel, or use Codex/Claude Desktop through local MCP. In API mode, review a viewport preview and click **Apply to Rhino**. In MCP mode, stay in your AI client: authorize native tool execution there and inspect the result without a local Apply step.
+
+The standalone Archi-Tec Studio connects to Rhino through its separately distributed native bridge.
 
 **Concept-modeling beta · Windows x64 · Licensed Rhino 8.31+ or Rhino 9 (compatibility beta) · Windows .NET runtime.** No shared API key or model credit is included. The ready-made installer needs no developer tools.
 
-## Latest release — 0.6.1-beta.1
+## Latest Rhino release — 0.6.2-beta.1
 
 **Persistent MCP conversations across hidden panels and idle time, with native model inspection and follow-up edits.** The latest installer includes independent provider profiles, authenticated OpenRouter discovery, explicit model selection and follow-up edits that retain their native object targets.
 
@@ -36,7 +38,7 @@ Connection controls and options scroll with the conversation while the multiline
 
 ## Editable Grasshopper definitions
 
-**0.6.1-beta.1** includes editable native Grasshopper definitions through the same MCP bridge or Studio API conversation: discover components, create sliders and wires, refine the same graph and explicitly bake native Rhino geometry. API users select **Grasshopper · parametric definition**; MCP users stay in their AI client. Type `archtec` in Rhino to open Studio beside Grasshopper. There is no separate `.gha` installation.
+**0.6.1-beta.1** includes editable native Grasshopper definitions through the same MCP bridge or Studio API conversation: discover components, create sliders and wires, refine the same graph and explicitly bake native Rhino geometry. API users select **Grasshopper · parametric definition**; MCP users stay in their AI client. Type `archtec` in Rhino to open the plug-in panel beside Grasshopper. There is no separate `.gha` installation.
 
 **[Grasshopper setup and workflow →](docs/GRASSHOPPER.en.md)** · [راهنمای فارسی](docs/GRASSHOPPER.fa.md)
 
@@ -72,7 +74,7 @@ The native catalog includes capped NURBS lofts, Brep booleans, sweeps, revolutio
 
 ![Download, install, open Studio and choose your conversation route](docs/assets/installation-quickstart.png)
 
-1. **[Download the Windows installer ZIP](https://github.com/MrHs6/ai-architec-rhino/releases/download/rhino-v0.6.1-beta.1/ai-architec-rhino-0.6.1-beta.1-windows-installer.zip)** from Releases.
+1. **[Download the Windows installer ZIP](https://github.com/MrHs6/ai-architec-rhino/releases/download/rhino-v0.6.2-beta.1/ai-architec-rhino-0.6.2-beta.1-windows-installer.zip)** from Releases.
 2. **Extract All**. Keep `install.cmd` beside the included `.yak`.
 3. Save your work, close **every Rhino window**, and run **install.cmd**.
 4. Reopen Rhino, type **`archtec`**, and press Enter.
@@ -82,14 +84,14 @@ The native catalog includes capped NURBS lofts, Brep booleans, sweeps, revolutio
 
 Includes expected results for each step, API/MCP onboarding, first model, checksum verification, custom paths, updates, uninstall and troubleshooting. [راهنمای نصب فارسی](docs/INSTALLATION.fa.md)
 
-The automatically generated **Source code** archives are for developers. Install the versioned Windows ZIP or Yak package. [Release assets and SHA256](https://github.com/MrHs6/ai-architec-rhino/releases/tag/rhino-v0.6.1-beta.1)
+The automatically generated **Source code** archives are for developers. Install the versioned Windows ZIP or Yak package. [Release assets and SHA256](https://github.com/MrHs6/ai-architec-rhino/releases/tag/rhino-v0.6.2-beta.1)
 
 ## Choose where you chat
 
 | API · Chat in Rhino | MCP · Chat in your AI client |
 |---|---|
 | Open API profiles, choose a provider, enter your own key and load models. | Open MCP connection, choose Codex/Claude Desktop and click Connect. |
-| Select a model, then describe your request in Studio. | Registration is automatic; first setup/upgrade may need one client refresh. |
+| Select a model, then describe your request in the Rhino panel. | Registration is automatic; first setup/upgrade may need one client refresh. |
 | Independent endpoint, key, model and persistence per profile. | Client controls execution and inspection; local chat and Apply controls are hidden. |
 | OpenAI, OpenRouter, Gemini, Anthropic, xAI/Grok and compatible/local adapters. | Keep the client open: subsequent Rhino MCP off/on reconnects automatically. |
 

@@ -1,3 +1,10 @@
+# 0.6.2-beta.1 — Local MCP connection update
+
+- Codex and Claude Desktop can launch the MCP bridge from a per-user folder independent of the versioned Yak installation.
+- The bridge uses a direct loopback connection and sends the MCP protocol version negotiated with Rhino.
+- After upgrading, run `archtec`, open **MCP connection** and select **Connect to Codex** or **Connect to Claude Desktop** once to migrate the old entry. Reload MCP tools or restart the client, then ask it to read the active document.
+- Includes separate Windows packages for Rhino 8.31+ and Rhino 9. Unzip the installer before running the script for your Rhino version.
+
 Verified on installed Rhino 9.0.26300.09401: 199 core/protocol/provider tests; 11 native MCP lifetime/inspection/edit checks; real STDIO MCP Grasshopper discovery, seven-node graph, idempotent retry and 5 x 4 x 3 closed-solid bake (volume 60); 19 in-panel API-path checks using a mock planner, including real solving, explicit baking, separate Undo/Redo, rollback and .gh export/reopen. No paid provider inference was run. Sanitized reports: rhino-plugin/docs/acceptance/rhino9-*.json.
 
 # 0.6.1-beta.1 — Rhino 9 compatibility beta

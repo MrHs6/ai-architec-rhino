@@ -392,7 +392,13 @@ public sealed class ArchiTecPanel:Panel
     {
         if(mcp is null){view.SetStatus("Start MCP first.");return;}
         var directory=Path.GetDirectoryName(typeof(ArchiTecPanel).Assembly.Location)!;
-        System.Windows.Clipboard.SetText(McpClientSetup.Configuration(view.McpClient,Path.Combine(directory,"AIArchiTec.McpBridge.exe"),mcpPort));view.McpMessage("Configuration copied. Add it to your client's MCP settings once; this is not a chat prompt. No session token is included.");
+        try
+        {
+            var bridge = McpClientInstaller.PrepareBridge(directory);
+            System.Windows.Clipboard.SetText(McpClientSetup.Configuration(view.McpClient, bridge, mcpPort));
+            view.McpMessage("Configuration copied. Add it to your client’s MCP settings. No session token is included.");
+        }
+        catch (Exception ex) { view.McpMessage("Could not prepare the MCP bridge. " + ex.Message); }
     }
     private async Task SetupMcpClientAsync()
     {
@@ -404,8 +410,8 @@ public sealed class ArchiTecPanel:Panel
             if(client=="Other MCP client"){view.McpMessage("Connection enabled. Expand Manual setup and add its configuration to your client once.");return;}
             var directory=Path.GetDirectoryName(typeof(ArchiTecPanel).Assembly.Location)!;
             using var timeout=new CancellationTokenSource(TimeSpan.FromSeconds(20));
-            await McpClientInstaller.Register(client,Path.Combine(directory,"AIArchiTec.McpBridge.exe"),mcpPort,timeout.Token);
-            view.McpMessage("Setup saved for "+client+". If it is already open, refresh its MCP tools once (Codex: Settings > Plugins > MCPs > refresh; Claude: quit and reopen). After this setup, switching Rhino MCP off and on reconnects automatically.");
+            await McpClientInstaller.Register(client,McpClientInstaller.PrepareBridge(directory),mcpPort,timeout.Token);
+            view.McpMessage("Setup saved for "+client+". Reload MCP tools in Codex or fully restart Claude Desktop, then ask which Rhino document is open. The listener can be ready before the client connects. No reinstall is needed to reconnect.");
             OpenMcpClient();
         }
         catch(Exception ex){view.McpMessage("Setup not completed. "+ex.Message);}

@@ -7,6 +7,52 @@ namespace ArchiTec.Core;
 /// <summary>One-time client setup for the current Windows user; never exports a credential.</summary>
 public static class McpClientInstaller
 {
+    private static readonly string[] BridgeFiles =
+    [
+        "AIArchiTec.McpBridge.exe", "AIArchiTec.McpBridge.dll",
+        "AIArchiTec.McpBridge.deps.json", "AIArchiTec.McpBridge.runtimeconfig.json",
+        "AIArchiTec.Contracts.dll"
+    ];
+
+    // Yak can remove a package directory while AI clients still reference it.
+    // Publish a complete, immutable bridge outside the Rhino installation.
+    public static string PrepareBridge(string packageDirectory, string? cacheRoot = null)
+    {
+        var source = BridgeFiles.Select(file => File.ReadAllBytes(Path.Combine(packageDirectory, file))).ToArray();
+        using var hash = System.Security.Cryptography.IncrementalHash.CreateHash(System.Security.Cryptography.HashAlgorithmName.SHA256);
+        foreach (var bytes in source)
+        {
+            hash.AppendData(BitConverter.GetBytes(bytes.Length));
+            hash.AppendData(bytes);
+        }
+
+        var root = cacheRoot ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AIArchiTec", "RhinoMcp", "bridges");
+        var destination = Path.Combine(root, Convert.ToHexString(hash.GetHashAndReset()));
+        if (!Directory.Exists(destination))
+        {
+            Directory.CreateDirectory(root);
+            var staging = Path.Combine(root, Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(staging);
+            try
+            {
+                for (var i = 0; i < BridgeFiles.Length; i++)
+                    File.WriteAllBytes(Path.Combine(staging, BridgeFiles[i]), source[i]);
+                try { Directory.Move(staging, destination); }
+                catch (IOException) when (Directory.Exists(destination)) { }
+            }
+            finally
+            {
+                if (Directory.Exists(staging))
+                {
+                    foreach (var file in BridgeFiles) File.Delete(Path.Combine(staging, file));
+                    Directory.Delete(staging);
+                }
+            }
+        }
+
+        return Path.Combine(destination, BridgeFiles[0]);
+    }
+
     public static string? FindCodex()
     {
         // Prefer the desktop-managed CLI over PATH shims inherited by a CAD host.

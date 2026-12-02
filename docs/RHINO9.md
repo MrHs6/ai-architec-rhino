@@ -6,7 +6,7 @@ AI Archi-Tec 0.6.1-beta.1 includes separate Yak distributions for Rhino 8.31+ (`
 
 ## Install
 
-1. Download the Windows installer ZIP from the [GitHub release](https://github.com/MrHs6/ai-architec-rhino/releases/tag/rhino-v0.6.1-beta.1).
+1. Download the Windows installer ZIP from the [GitHub release](https://github.com/MrHs6/ai-architec-rhino/releases/tag/rhino-v0.6.2-beta.1).
 2. Extract all files. Save your documents and close every Rhino window.
 3. For Rhino 9, double-click **install-rhino9.cmd**. For Rhino 8, use **install.cmd**. Installing into both versions requires running each installer once.
 4. Restart the selected Rhino and run **archtec**.
