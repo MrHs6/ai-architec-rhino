@@ -2,7 +2,7 @@ Rhino 9: [Installation / نصب](RHINO9.md). Use install-rhino9.cmd from the cur
 
 # Install AI Archi-Tec for Rhino 8
 
-[Project overview](../README.md) · [Download 0.6.2-beta.1](https://github.com/MrHs6/ai-architec-rhino/releases/tag/rhino-v0.6.2-beta.1) · [فارسی](INSTALLATION.fa.md)
+[Project overview](../README.md) · [Download 0.6.1-beta.1](https://github.com/MrHs6/ai-architec-rhino/releases/tag/rhino-v0.6.1-beta.1) · [فارسی](INSTALLATION.fa.md)
 
 ![Installation quick start](assets/installation-quickstart.png)
 
@@ -22,9 +22,9 @@ Use Rhino's version information to check your build. Rhino 7, macOS and earlier 
 
 ## 2. Download the installer
 
-Open [the release page](https://github.com/MrHs6/ai-architec-rhino/releases/tag/rhino-v0.6.2-beta.1), expand **Assets**, and download:
+Open the release page and expand **Assets** to download the installer.
 
-**[ai-architec-rhino-0.6.2-beta.1-windows-installer.zip](https://github.com/MrHs6/ai-architec-rhino/releases/download/rhino-v0.6.2-beta.1/ai-architec-rhino-0.6.2-beta.1-windows-installer.zip)**
+**[ai-architec-rhino-0.6.1-beta.1-windows-installer.zip](https://github.com/MrHs6/ai-architec-rhino/releases/download/rhino-v0.6.1-beta.1/ai-architec-rhino-0.6.1-beta.1-windows-installer.zip)**
 
 The automatically listed **Source code (zip/tar.gz)** downloads are for developers, not plugin installers. The separate `.yak` asset is for direct Yak installation.
 
