@@ -1,3 +1,7 @@
+# 0.6.2-beta.2 — MCP bridge rebuild
+
+The 0.6.2-beta.1 Windows installer was withdrawn after Microsoft Defender detected Expiro in its MCP bridge executable. This release rebuilds the plug-in and its bridge from source on a GitHub-hosted Windows runner. The Rhino and Grasshopper workflows and client migration below apply to this rebuild.
+
 # 0.6.2-beta.1 — Local MCP connection update
 
 - Codex and Claude Desktop can launch the MCP bridge from a per-user folder independent of the versioned Yak installation.
