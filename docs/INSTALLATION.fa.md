@@ -12,7 +12,7 @@ Rhino 9: [Installation / نصب](RHINO9.md). Use install-rhino9.cmd from the cur
 
 ## روش پیشنهادی: نصب‌کنندهٔ ویندوز
 
-1. [نسخهٔ بتا](https://github.com/MrHs6/ai-architec-rhino/releases/tag/rhino-v0.6.1-beta.1) را باز کنید و از **Assets** فایل `ai-architec-rhino-0.6.1-beta.1-windows-installer.zip` را بگیرید.
+1. [نسخهٔ بتا](https://github.com/MrHs6/ai-architec-rhino/releases/tag/rhino-v0.6.2-beta.2) را باز کنید و از **Assets** فایل `ai-architec-rhino-0.6.2-beta.2-windows-installer.zip` را بگیرید.
 2. ZIP را با **Extract All** استخراج کنید؛ `install.cmd` و فایل `.yak` باید کنار هم باشند.
 3. سندتان را ذخیره کنید و تمام پنجره‌های راینو را ببندید؛ سپس `install.cmd` را اجرا کنید. نصب برای همان حساب ویندوز با Yak همراه راینو انجام می‌شود.
 4. پس از پیام موفقیت، راینو را دوباره باز کنید.
