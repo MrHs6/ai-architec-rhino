@@ -84,11 +84,11 @@ public sealed class ArchiTecPanel:Panel
         view.OpenMcpClientRequested+=OpenMcpClient;
         view.CopyMcpTestRequested+=()=>{System.Windows.Clipboard.SetText("Use only the ai-architec-rhino MCP server (not rhino-mcp-router). First call get_context, then use post_message with that document_id to confirm the connection in the Rhino panel. Do not create or modify geometry for this connection test.");view.McpMessage("Connection-test prompt copied. Send it in the client chat with ai-architec-rhino tools enabled.");};
         view.OpenChatRequested+=()=>System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("https://chatgpt.com"){UseShellExecute=true});
-        contextTimer.Elapsed+=(_,_)=>RefreshContext();
+        contextTimer.Elapsed+=(_,_)=>{if(!disposed)RefreshContext();};
         // Eto unloads hidden/reparented panels. Visibility is not a Stop command:
         // the listener, operation receipts and document targets must survive it.
-        Load+=(_,_)=>{contextTimer.Start();RefreshContext();};
-        UnLoad+=(_,_)=>contextTimer.Stop();
+        Load+=(_,_)=>{if(!disposed){contextTimer.Start();RefreshContext();}};
+        UnLoad+=(_,_)=>{if(!disposed)contextTimer.Stop();};
         contextTimer.Start();RefreshContext();
     }
     public static void SizeFloatingWindow()=>Application.Instance.AsyncInvoke(()=>
@@ -494,7 +494,17 @@ public sealed class ArchiTecPanel:Panel
     }
     protected override void Dispose(bool disposing)
     {
-        if(disposing){disposed=true;contextTimer.Dispose();requestCancel?.Cancel();provider?.Dispose();StopMcp();ClearPreview();if(Current==this)Current=null;}
+        if(disposing&&!disposed)
+        {
+            disposed=true;
+            contextTimer.Stop();
+            contextTimer.Dispose();
+            requestCancel?.Cancel();
+            provider?.Dispose();
+            StopMcp();
+            ClearPreview();
+            if(Current==this)Current=null;
+        }
         base.Dispose(disposing);
     }
 }

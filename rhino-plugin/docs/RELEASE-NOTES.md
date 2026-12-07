@@ -1,3 +1,7 @@
+# 0.6.2-beta.3 — Rhino panel shutdown fix
+
+Guard Eto panel load, unload and timer callbacks after disposal, and stop the native timer before disposing it. This prevents a Rhino shutdown crash when Eto unloads the closing floating panel after the plug-in has disposed its timer.
+
 # 0.6.2-beta.2 — MCP bridge rebuild
 
 The 0.6.2-beta.1 Windows installer was withdrawn after Microsoft Defender detected Expiro in its MCP bridge executable. This release rebuilds the plug-in and its bridge from source on a GitHub-hosted Windows runner. The Rhino and Grasshopper workflows and client migration below apply to this rebuild.
