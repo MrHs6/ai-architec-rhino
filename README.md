@@ -28,7 +28,9 @@ The standalone Archi-Tec Studio connects to Rhino through its separately distrib
 
 **Concept-modeling beta · Windows x64 · Licensed Rhino 8.31+ or Rhino 9 (compatibility beta) · Windows .NET runtime.** No shared API key or model credit is included. The ready-made installer needs no developer tools.
 
-## Latest Rhino release — 0.6.2-beta.1
+## Current Rhino prerelease — 0.6.2-beta.3
+
+This replacement prerelease fixes a crash when closing a floating Archi-Tec panel. Use the matching Rhino distribution and verify its SHA-256 checksum against the [release assets](https://github.com/MrHs6/ai-architec-rhino/releases/tag/rhino-v0.6.2-beta.3). The historical verification reports below describe the builds tested at that time, not a new end-to-end test of beta.3.
 
 **Persistent MCP conversations across hidden panels and idle time, with native model inspection and follow-up edits.** The latest installer includes independent provider profiles, authenticated OpenRouter discovery, explicit model selection and follow-up edits that retain their native object targets.
 
@@ -40,7 +42,7 @@ Connection controls and options scroll with the conversation while the multiline
 
 ## Editable Grasshopper definitions
 
-**0.6.1-beta.1** includes editable native Grasshopper definitions through the same MCP bridge or Studio API conversation: discover components, create sliders and wires, refine the same graph and explicitly bake native Rhino geometry. API users select **Grasshopper · parametric definition**; MCP users stay in their AI client. Type `archtec` in Rhino to open the plug-in panel beside Grasshopper. There is no separate `.gha` installation.
+**0.6.1-beta.1** already included editable native Grasshopper definitions through the same MCP bridge or Studio API conversation: discover components, create sliders and wires, refine the same graph and explicitly bake native Rhino geometry. API users select **Grasshopper · parametric definition**; MCP users stay in their AI client. Type `archtec` in Rhino to open the plug-in panel beside Grasshopper. There is no separate `.gha` installation.
 
 **[Grasshopper setup and workflow →](docs/GRASSHOPPER.en.md)** · [راهنمای فارسی](docs/GRASSHOPPER.fa.md)
 
@@ -78,7 +80,7 @@ The native catalog includes capped NURBS lofts, Brep booleans, sweeps, revolutio
 
 1. **[Download the Windows installer ZIP](https://github.com/MrHs6/ai-architec-rhino/releases/download/rhino-v0.6.2-beta.3/ai-architec-rhino-0.6.2-beta.3-windows-installer.zip)** from Releases.
 2. **Extract All**. Keep `install.cmd` beside the included `.yak`.
-3. Save your work, close **every Rhino window**, and run **install.cmd**.
+3. Save your work, close **every Rhino window**, and run **install.cmd** for Rhino 8 or **install-rhino9.cmd** for Rhino 9.
 4. Reopen Rhino, type **`archtec`**, and press Enter.
 5. Choose API chat in Rhino or a desktop MCP client, then create and inspect your first model.
 

@@ -1,13 +1,13 @@
-Verified on installed Rhino 9.0.26300.09401: 199 core/protocol/provider tests; 11 native MCP lifetime/inspection/edit checks; real STDIO MCP Grasshopper discovery, seven-node graph, idempotent retry and 5 x 4 x 3 closed-solid bake (volume 60); 19 in-panel API-path checks using a mock planner, including real solving, explicit baking, separate Undo/Redo, rollback and .gh export/reopen. No paid provider inference was run. Sanitized reports: rhino-plugin/docs/acceptance/rhino9-*.json.
+Historical acceptance record (earlier build, not a new beta.3 end-to-end test) on installed Rhino 9.0.26300.09401: 199 core/protocol/provider tests; 11 native MCP lifetime/inspection/edit checks; real STDIO MCP Grasshopper discovery, seven-node graph, idempotent retry and 5 x 4 x 3 closed-solid bake (volume 60); 19 in-panel API-path checks using a mock planner, including real solving, explicit baking, separate Undo/Redo, rollback and .gh export/reopen. No paid provider inference was run. Sanitized reports: rhino-plugin/docs/acceptance/rhino9-*.json.
 
 # Rhino 9 for Windows — compatibility beta
 
-AI Archi-Tec 0.6.1-beta.1 includes separate Yak distributions for Rhino 8.31+ (`rh8_31-win`) and Rhino 9 (`rh9-win`). Windows x64 only. Rhino 7 and macOS are not supported.
+The current AI Archi-Tec prerelease, 0.6.2-beta.3, includes separate Yak distributions for Rhino 8.31+ (`rh8_31-win`) and Rhino 9 (`rh9-win`). Windows x64 only. Rhino 7 and macOS are not supported.
 
 ## Install
 
 1. Download the Windows installer ZIP from the [GitHub release](https://github.com/MrHs6/ai-architec-rhino/releases/tag/rhino-v0.6.2-beta.3).
-2. Extract all files. Save your documents and close every Rhino window.
+2. Verify the SHA-256 of the downloaded ZIP against `SHA256SUMS.txt` from the same release; do not install the withdrawn 0.6.2-beta.1 (see the [security notice](../README.md)). Extract all files. Save your documents and close every Rhino window.
 3. For Rhino 9, double-click **install-rhino9.cmd**. For Rhino 8, use **install.cmd**. Installing into both versions requires running each installer once.
 4. Restart the selected Rhino and run **archtec**.
 
@@ -27,5 +27,5 @@ This is a **Rhino 9 compatibility beta**. The shared managed binary targets .NET
 
 ## نصب فارسی
 
-فایل ZIP نسخهٔ جدید را از GitHub بگیرید و کامل استخراج کنید. پس از ذخیرهٔ فایل‌ها و بستن راینو، برای نسخهٔ ۹ فایل `install-rhino9.cmd` را اجرا کنید. سپس Rhino 9 را باز کنید و دستور `archtec` را بزنید. برای نصب روی نسخهٔ ۸، فایل `install.cmd` جداگانه اجرا می‌شود. مسیر نصب و ثبت دو نسخه جداست. برای اتصال MCP هم‌زمان در دو راینو، پورت‌های متفاوت لازم است. این انتشار، بتای سازگاری Rhino 9 است و به‌معنای تأیید تمام سناریوهای اجرایی روی آن نیست.
+فایل ZIP نسخهٔ `0.6.2-beta.3` را از GitHub بگیرید، SHA-256 را با `SHA256SUMS.txt` همان نسخه تطبیق دهید و کامل استخراج کنید. پس از ذخیرهٔ فایل‌ها و بستن راینو، برای نسخهٔ ۹ فایل `install-rhino9.cmd` را اجرا کنید. سپس Rhino 9 را باز کنید و دستور `archtec` را بزنید. برای نصب روی نسخهٔ ۸، فایل `install.cmd` جداگانه اجرا می‌شود. مسیر نصب و ثبت دو نسخه جداست. برای اتصال MCP هم‌زمان در دو راینو، پورت‌های متفاوت لازم است. این انتشار، بتای سازگاری Rhino 9 است و به‌معنای تأیید تمام سناریوهای اجرایی روی آن نیست.
 

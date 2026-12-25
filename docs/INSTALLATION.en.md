@@ -26,18 +26,20 @@ Open the release page and expand **Assets** to download the installer.
 
 **[ai-architec-rhino-0.6.2-beta.3-windows-installer.zip](https://github.com/MrHs6/ai-architec-rhino/releases/download/rhino-v0.6.2-beta.3/ai-architec-rhino-0.6.2-beta.3-windows-installer.zip)**
 
-The automatically listed **Source code (zip/tar.gz)** downloads are for developers, not plugin installers. The separate `.yak` asset is for direct Yak installation.
+The automatically listed **Source code (zip/tar.gz)** downloads are for developers, not plugin installers. Choose the matching `.yak` asset for direct Yak installation. Do not use the withdrawn 0.6.2-beta.1 installer; see the [security notice](../README.md).
 
 ## 3. Extract all files
 
-In File Explorer, choose **Extract All** for the downloaded ZIP. Open the extracted folder. Keep its files together, including:
+Before extracting or running any installer, verify the downloaded ZIP against `SHA256SUMS.txt` from the same release (see the checksum command below). In File Explorer, choose **Extract All** for the downloaded ZIP. Open the extracted folder. Keep its files together, including:
 
 ```text
 install.cmd
+install-rhino9.cmd
 install.ps1
 repair-registration.cmd
 repair-registration.ps1
-ai-architec-rhino-0.6.1-beta.1-rh8_31-win.yak
+ai-architec-rhino-0.6.2-beta.3-rh8_31-win.yak
+ai-architec-rhino-0.6.2-beta.3-rh9-win.yak
 README.md
 PRIVACY.md
 SHA256SUMS.txt
@@ -136,7 +138,7 @@ For an update, save documents, close all Rhino windows, install the new ZIP and 
 When PowerShell is permitted by your device policy, run `install.ps1 -CheckOnly` to check Rhino/package identity and the bundled checksum; `install.ps1` installs. To check a downloaded asset manually:
 
 ```powershell
-Get-FileHash .\ai-architec-rhino-0.6.2-beta.1-windows-installer.zip -Algorithm SHA256
+Get-FileHash .\ai-architec-rhino-0.6.2-beta.3-windows-installer.zip -Algorithm SHA256
 ```
 
 Compare with **SHA256SUMS.txt from that same release**. The ZIP's internal checksum file covers its extracted files. The direct `.yak` may be installed using Yak or dragged onto Rhino; existing manually registered prototype users should use the ZIP installer so registration is repaired.
